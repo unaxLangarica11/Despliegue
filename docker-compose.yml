@@ -38,5 +38,5 @@ services:
      - db
     networks:
       - red_blog
-  networks:
-    red_blog:
+networks:
+  red_blog:
