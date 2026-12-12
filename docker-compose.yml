@@ -17,17 +17,17 @@ services:
     restart: unless-stopped
     ports:
       - "8090:80"
-  environment:
-    WORDPRESS_DB_HOST: db
-    WORDPRESS_DB_NAME: ${DB_NAME}
-    WORDPRESS_DB_USER: ${DB_USER}
-    WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
-  volumes:
-    - ./data:/var/www/html
-  depends_on:
-    - db
-  networks:
-    - red_blog
+    environment:
+     WORDPRESS_DB_HOST: db
+     WORDPRESS_DB_NAME: ${DB_NAME}
+     WORDPRESS_DB_USER: ${DB_USER}
+     WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./data:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - red_blog
 
   adminer:
     image: adminer:latest
